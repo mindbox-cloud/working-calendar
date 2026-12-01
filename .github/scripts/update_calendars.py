@@ -18,7 +18,7 @@ def download(year):
     request = urllib.request.Request(SOURCE_URL.format(year=year), headers={"User-Agent": "working-calendar-updater"})
     try:
         with urllib.request.urlopen(request, timeout=30) as response:
-            content = response.read().decode("utf-8")
+            content = response.read().decode("utf-8-sig")
     except urllib.error.HTTPError as error:
         if error.code == 404:
             return None
